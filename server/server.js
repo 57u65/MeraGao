@@ -25,7 +25,7 @@ app.use("/api/directory", directoryRoutes);
 
 
 app.get("/", (req, res) => {
-    res.send("MeraGaon API Running...");
+    res.send("MeraGaon API Running Successfully...");
 });
 
 const PORT = process.env.PORT || 5000;
