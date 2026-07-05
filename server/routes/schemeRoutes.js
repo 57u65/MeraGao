@@ -8,7 +8,7 @@ const {
     addScheme,
     getSchemes,
     syncSchemes,
-} = require("../controllers/SchemeController");
+} = require("../controllers/schemeController");
 
 router.post("/sync", protect, syncSchemes);
 router.post("/", protect, admin, addScheme);

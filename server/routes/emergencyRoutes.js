@@ -7,7 +7,7 @@ const { admin } = require("../middleware/adminMiddleware");
 const {
     addEmergencyContact,
     getEmergencyContacts,
-} = require("../controllers/EmergencyController");
+} = require("../controllers/emergencyController");
 
 router.post("/", protect, admin, addEmergencyContact);
 router.get("/", getEmergencyContacts);
