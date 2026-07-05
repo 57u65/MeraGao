@@ -1,0 +1,52 @@
+.emergency-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.emergency-header-icon {
+  background-color: rgba(230, 57, 70, 0.12);
+  color: var(--danger);
+}
+
+.emergency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.emergency-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-left: 5px solid var(--danger);
+  background-color: var(--bg-card);
+}
+
+.designation-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--danger);
+  text-transform: uppercase;
+}
+
+.officer-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.emergency-call-btn {
+  background-color: var(--danger);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px;
+  gap: 8px;
+}
+
+.emergency-call-btn:active {
+  background-color: #b32630;
+  transform: scale(0.98);
+}

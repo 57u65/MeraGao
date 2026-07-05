@@ -1,0 +1,51 @@
+.directory-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.directory-icon {
+  background-color: rgba(45, 106, 79, 0.12);
+  color: var(--primary-light);
+}
+
+.directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-left: 5px solid var(--primary-light);
+}
+
+.contact-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.detail-icon {
+  color: var(--primary-light);
+}
+
+.contact-call-btn {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 14px;
+  gap: 8px;
+  margin-top: 4px;
+}

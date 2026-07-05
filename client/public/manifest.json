@@ -1,0 +1,42 @@
+{
+  "short_name": "अपना गाँव",
+  "name": "अपना गाँव: Dhuriya Imiliya PWA",
+  "description": "अपना गाँव - ग्रामीण क्षेत्र के नागरिकों के लिए सरकारी योजनाओं, मौसम सलाह, शिकायत निवारण, तथा फसल रोग जांच हेतु विशेष ऐप।",
+  "categories": ["government", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "logo.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "शिकायत दर्ज करें",
+      "url": "/complaints",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "फसल जांच",
+      "url": "/diagnosis",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "मौसम सलाह",
+      "url": "/advice",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#f4f9f4",
+  "theme_color": "#1b4332",
+  "display": "standalone",
+  "orientation": "portrait"
+}

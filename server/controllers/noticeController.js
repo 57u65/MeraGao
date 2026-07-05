@@ -8,6 +8,10 @@ const createNotice = async (req, res) => {
             title,
             description,
             createdBy: req.user._id,
+
+            file: req.file
+                ? req.file.path
+                : "",
         });
 
         res.status(201).json(notice);
@@ -20,9 +24,26 @@ const createNotice = async (req, res) => {
 };
 const getNotices = async (req, res) => {
     try {
-        const notices = await Notice.find().sort({
-            createdAt: -1,
-        });
+        const User = require("../models/User");
+        let query = {};
+
+        if (req.user && req.user.role !== "superadmin") {
+            const village = req.user.village || "";
+            const eligibleUsers = await User.find({
+                $or: [
+                    { role: "superadmin" },
+                    { village: village, role: "admin" }
+                ]
+            }).select('_id');
+            const eligibleUserIds = eligibleUsers.map(u => u._id);
+            query = { createdBy: { $in: eligibleUserIds } };
+        }
+
+        const notices = await Notice.find(query)
+            .populate("createdBy", "name role village")
+            .sort({
+                createdAt: -1,
+            });
 
         res.status(200).json(notices);
     } catch (error) {

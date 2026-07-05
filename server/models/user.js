@@ -20,7 +20,18 @@ const userSchema = new mongoose.Schema(
 
         role: {
             type: String,
+            enum: ["user", "admin", "superadmin"],
             default: "user",
+        },
+
+        village: {
+            type: String,
+            default: "",
+        },
+
+        profilePic: {
+            type: String,
+            default: "",
         },
     },
     {

@@ -1,0 +1,261 @@
+.schemes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schemes-header-icon {
+  background-color: rgba(45, 106, 79, 0.12);
+  color: var(--primary-light);
+}
+
+.schemes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scheme-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 4px solid var(--primary-light);
+}
+
+.scheme-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.scheme-description {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.scheme-info-block {
+  background-color: var(--bg-main);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-sub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.info-icon {
+  flex-shrink: 0;
+}
+
+.eligibility-icon {
+  color: var(--secondary);
+}
+
+.docs-icon {
+  color: var(--primary-light);
+}
+
+.info-val {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  padding-left: 20px;
+}
+
+.scheme-apply-btn {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+  margin-top: 4px;
+}
+
+/* Search Box Styles */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-secondary);
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 12px 12px 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: var(--primary-light);
+}
+
+/* Control Row for Search & Sync */
+.schemes-controls-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.flex-grow {
+  flex: 1;
+}
+
+.btn-sync-schemes {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 16px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-sync-schemes:hover {
+  background-color: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+/* Compact Scheme List Card (Last 5 Schemes) */
+.compact-schemes-list-card {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.compact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compact-list-item-detailed {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  gap: 16px;
+  transition: all 0.2s ease;
+}
+
+.compact-list-item-detailed:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.past-item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.past-item-icon {
+  font-size: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.past-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.past-item-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.past-item-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.past-item-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-light);
+  text-decoration: none;
+  border: 1px solid var(--primary-light);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.past-item-link:hover {
+  background-color: var(--primary-light);
+  color: white;
+}
+
+/* Responsive adjustment for controls */
+@media (max-width: 600px) {
+  .schemes-controls-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-sync-schemes {
+    width: 100%;
+    height: 42px;
+  }
+}
+
+@media (max-width: 500px) {
+  .compact-list-item-detailed {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .past-item-link {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

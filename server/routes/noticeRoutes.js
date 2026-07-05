@@ -4,18 +4,31 @@ const router = express.Router();
 const { protect } = require("../middleware/authMiddleware");
 const { admin } = require("../middleware/adminMiddleware");
 
+const upload = require("../middleware/uploadMiddleware");
+
 const {
     createNotice,
     getNotices,
     deleteNotice,
 } = require("../controllers/noticeController");
 
-router.post("/", protect, createNotice);
-router.get("/", getNotices);
-router.delete("/:id", protect, deleteNotice);
+// Authenticated Notices
+router.get("/", protect, getNotices);
 
-router.post("/", protect, admin, createNotice);
-router.delete("/:id", protect, admin, deleteNotice);
-router.get("/", getNotices);
+// Admin / SuperAdmin
+router.post(
+    "/",
+    protect,
+    admin,
+    upload.single("file"),
+    createNotice
+);
+
+router.delete(
+    "/:id",
+    protect,
+    admin,
+    deleteNotice
+);
 
 module.exports = router;

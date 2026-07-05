@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 
 const registerUser = async (req, res) => {
     try {
-        const { name, mobile, password } = req.body;
+        const { name, mobile, password, village } = req.body;
 
         if (!name || !mobile || !password) {
             return res.status(400).json({
@@ -29,6 +29,7 @@ const registerUser = async (req, res) => {
             name,
             mobile,
             password: hashedPassword,
+            village: village || "",
         });
 
         res.status(201).json({
@@ -82,6 +83,8 @@ const loginUser = async (req, res) => {
             name: user.name,
             mobile: user.mobile,
             role: user.role,
+            village: user.village || "",
+            profilePic: user.profilePic || "",
             token: generateToken(user._id),
         });
 
@@ -96,8 +99,85 @@ const getProfile = async (req, res) => {
     res.status(200).json(req.user);
 };
 
+const updateProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        const { name, village } = req.body;
+
+        if (name) user.name = name;
+        if (village !== undefined) user.village = village;
+
+        if (req.file) {
+            // Save upload path with normal slashes
+            user.profilePic = req.file.path.replace(/\\/g, "/");
+        }
+
+        await user.save();
+
+        res.status(200).json({
+            _id: user._id,
+            name: user.name,
+            mobile: user.mobile,
+            role: user.role,
+            village: user.village || "",
+            profilePic: user.profilePic || "",
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message,
+        });
+    }
+};
+
+const getUsers = async (req, res) => {
+    try {
+        const users = await User.find({}, "-password").sort({ createdAt: -1 });
+        res.status(200).json(users);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+const updateUserRole = async (req, res) => {
+    try {
+        const { role, village } = req.body;
+        const targetUser = await User.findById(req.params.id);
+
+        if (!targetUser) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        if (role !== undefined) targetUser.role = role;
+        if (village !== undefined) targetUser.village = village;
+
+        await targetUser.save();
+
+        res.status(200).json({
+            _id: targetUser._id,
+            name: targetUser.name,
+            mobile: targetUser.mobile,
+            role: targetUser.role,
+            village: targetUser.village || "",
+            profilePic: targetUser.profilePic || ""
+        });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
 module.exports = {
     registerUser,
     loginUser,
     getProfile,
+    updateProfile,
+    getUsers,
+    updateUserRole,
 };
