@@ -3,13 +3,13 @@ const bcrypt = require("bcryptjs");
 const dotenv = require("dotenv");
 
 // Models
-const User = require("./models/User");
-const Notice = require("./models/Notice");
-const Complaint = require("./models/Complaint");
-const CropDiagnosis = require("./models/CropDiagnosis");
-const Scheme = require("./models/Scheme");
-const Emergency = require("./models/Emergency");
-const Directory = require("./models/Directory");
+const User = require("./models/user");
+const Notice = require("./models/notice");
+const Complaint = require("./models/complaint");
+const CropDiagnosis = require("./models/cropDiagnosis");
+const Scheme = require("./models/scheme");
+const Emergency = require("./models/emergency");
+const Directory = require("./models/directory");
 
 dotenv.config();
 

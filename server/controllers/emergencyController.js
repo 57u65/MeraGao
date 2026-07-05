@@ -1,5 +1,5 @@
 const { get } = require("mongoose");
-const Emergency = require("../models/Emergency");
+const Emergency = require("../models/emergency");
 
 // Add Emergency Contact
 const addEmergencyContact = async (req, res) => {

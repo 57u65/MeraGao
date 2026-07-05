@@ -1,4 +1,4 @@
-const CropDiagnosis = require("../models/CropDiagnosis");
+const CropDiagnosis = require("../models/cropDiagnosis");
 const fs = require("fs");
 const ai = require("../services/geminiService");
 
@@ -162,7 +162,7 @@ const updateCropDiagnosis = async (req, res) => {
 
 const getAllDiagnoses = async (req, res) => {
     try {
-        const User = require("../models/User");
+        const User = require("../models/user");
         let query = {};
 
         if (req.user && req.user.role === "admin") {

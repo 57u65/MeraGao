@@ -1,4 +1,4 @@
-const Directory = require("../models/Directory");
+const Directory = require("../models/directory");
 
 // Add Contact
 const addContact = async (req, res) => {

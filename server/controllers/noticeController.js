@@ -1,4 +1,4 @@
-const Notice = require("../models/Notice");
+const Notice = require("../models/notice");
 
 const createNotice = async (req, res) => {
     try {
@@ -24,7 +24,7 @@ const createNotice = async (req, res) => {
 };
 const getNotices = async (req, res) => {
     try {
-        const User = require("../models/User");
+        const User = require("../models/user");
         let query = {};
 
         if (req.user && req.user.role !== "superadmin") {

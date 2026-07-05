@@ -1,4 +1,4 @@
-const Scheme = require("../models/Scheme");
+const Scheme = require("../models/scheme");
 const ai = require("../services/geminiService");
 
 // Add Scheme

@@ -1,4 +1,4 @@
-const Complaint = require("../models/Complaint");
+const Complaint = require("../models/complaint");
 
 // Create Complaint
 const createComplaint = async (req, res) => {
@@ -22,7 +22,7 @@ const createComplaint = async (req, res) => {
 
 const getComplaints = async (req, res) => {
     try {
-        const User = require("../models/User");
+        const User = require("../models/user");
         let query = {};
 
         if (req.user && req.user.role === "admin") {

@@ -1,7 +1,7 @@
-const User = require("../models/User");
-const Complaint = require("../models/Complaint");
-const Notice = require("../models/Notice");
-const Scheme = require("../models/Scheme");
+const User = require("../models/user");
+const Complaint = require("../models/complaint");
+const Notice = require("../models/notice");
+const Scheme = require("../models/scheme");
 
 const getDashboardStats = async (req, res) => {
     try {
