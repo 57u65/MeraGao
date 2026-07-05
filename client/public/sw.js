@@ -3,7 +3,7 @@ const urlsToCache = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/logo.jpg"
+  "/logo.png"
 ];
 
 // Install SW
